@@ -1,186 +1,215 @@
-Corporate Penalties & Misleading Advertisements in India
-Prepared for: Treasury Benches --- Youth Parliament Session
-Project type: Academic research and reference matrix
-Status: Draft; entries require source verification
-Overview
-This project organizes a supplied list of 20 companies and institutions,
-the laws or guidelines associated with each entry, the penalties or
-regulatory actions stated in the source material, and the information
-sources named there.
+Chhatra Sansad AI
+A local, document-aware AI assistant for student parliament, debate
+preparation, research, and strategic discussion.
 
-It is intended to support research and discussion about consumer
-protection, misleading advertisements, unfair trade practices, and
-digital dark patterns in India.
-Legal and regulatory framework mentioned
-The supplied reference material mentions:
-- Consumer Protection Act, 2019
-- Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954
-- Food Safety and Standards Act, 2006
-- CCPA Guidelines for Prevention of Misleading Advertisements and
-  Endorsements for Misleading Advertisements, 2022
-- Guidelines for Prevention and Regulation of Dark Patterns, 2023
-It also discusses the role of the Central Consumer Protection Authority
-(CCPA).
-Verification notice: The legal summary and case entries below
-reproduce claims from the supplied material. They have not been
-independently verified for this README. Check the original official
-orders, judgments, and releases before citing them as established
-facts.
+Chhatra Sansad AI is a desktop application built with Python and
+CustomTkinter. It runs a locally downloaded Qwen instruction model and
+can retrieve relevant passages from your own documents to answer
+document-based questions.
 
-Reference matrix
-            No. Company / entity  Law or rule cited Penalty or action  Source named in
-                                                    stated in supplied supplied
-                                                    material           material
+The application is designed to work locally after the model has been
+downloaded. It does not require an external AI API key.
+Features
+- Local AI inference: Uses Hugging Face Transformers with Qwen 2.5
+  instruction models.
+- Multiple model choices: Qwen2.5 0.5B, 1.5B, 3B, and 7B Instruct.
+- Document question-answering: Searches your files and supplies
+  relevant passages to the model.
+- Three response modes:
+  - auto --- uses retrieved document passages when relevant;
+    otherwise answers in general mode.
+  - docs --- answers strictly from retrieved passages and provides
+    source references.
+  - general --- answers without searching the document library.
+- Document library: Add, remove, refresh, or select an existing
+  folder of documents.
+- Supported file formats: .txt, .md, .pdf, and .docx.
+- BM25 retrieval: Uses a lightweight lexical search system to rank
+  relevant document chunks.
+- Editable personality and response style: Customize the
+  assistant's system instructions.
+- Generation controls: Adjust maximum new tokens and temperature.
+- Persistent settings: Saves selected document folder,
+  personality, style, and generation settings.
+- Responsive interface: Model loading and text generation run in
+  background threads so the GUI can remain responsive.
+- Streaming responses: Displays generated text as it is produced.
+Technology stack
+  Component                           Technology
+  Programming language                Python
+Desktop interface                   CustomTkinter
+Language model runtime              PyTorch
+Model loading and text generation   Hugging Face Transformers
+Default model                       Qwen/Qwen2.5-1.5B-Instruct
+Document parsing                    pypdf, python-docx
+Document retrieval                  Custom BM25 implementation
+Settings storage                    JSON
+Project structure
+Chhatra-Sansad-AI/
+├── chhatra_sansad_gui.py
+├── docs/
+│   └── Add your .txt, .md, .pdf, and .docx files here
+└── chhatra_sansad_settings.json   # Created by the application
+The settings file is generated when settings are saved. The document
+folder can also be changed from inside the application.
+Requirements
+- Windows, Linux, or macOS with a supported Python installation.
+- Python 3.10 or newer is recommended.
+- Internet connection for the first model download.
+- Sufficient RAM and storage for the selected model.
+- An NVIDIA GPU is optional. A compatible CUDA-enabled PyTorch
+  installation is required to use it.
+Larger models require substantially more memory. The default 1.5B model
+is intended as a balance between size and capability.
+Installation
+1. Clone the repository
+git clone https://github.com/your-username/Chhatra-Sansad-AI.git
+cd Chhatra-Sansad-AI
+Replace the repository URL with your actual GitHub repository URL.
+2. Create and activate a virtual environment
+python -m venv .venv
+Windows:
+.venv\Scripts\activate
+macOS / Linux:
+source .venv/bin/activate
+3. Install dependencies
+python -m pip install --upgrade pip
+pip install customtkinter torch transformers accelerate pypdf python-docx
+For NVIDIA GPU acceleration, install the PyTorch build that matches your
+system using the official selector:
 
-              1 Patanjali Ayurved Consumer          Marketing          Supreme Court
-                                  Protection Act,   restrictions on    case matrix /
-                                  2019; Drugs and   specified products SCC Online
-                                  Magic Remedies    and Supreme Court  
-                                  Act, 1954         censure            
+https://pytorch.org/get-started/locally/
 
-              2 Vajirao & Reddy   Section 2(28),    ₹15 lakh penalty   Press
-                Institute         Consumer          relating to        Information
-                                  Protection Act,   candidate/course   Bureau (PIB),
-                                  2019              data               Delhi
+Check whether PyTorch can access CUDA:
+python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+If it prints False, the application can still attempt to run on the
+CPU, but generation may be slower.
+4. Run the application
+python chhatra_sansad_gui.py
+On the first launch, the application automatically loads the default
+model:
+Qwen/Qwen2.5-1.5B-Instruct
+The model files are downloaded from Hugging Face on first use. Later
+launches can use the cached model without downloading it again.
+Using the application
+Chat
+Enter a question in the chat box and press Send. You can also use
+Ctrl + Enter to send a message.
+Response modes
+  Mode                                Behaviour
+  auto                              Retrieves relevant passages; uses
+document mode when passages are
+found, otherwise general mode
 
-              3 Flipkart Internet Consumer          ₹10 lakh penalty   CCPA
-                Pvt. Ltd.         Protection Act,   relating to        enforcement
-                                  2019 --- unfair   hazardous          register
-                                  trade practices   agro-chemical      
-                                                    listings           
+  docs                              Uses only retrieved document
+passages; if none are found,
+responds that the documents do not
+cover the question
+general                           Does not search documents; responds
+using the model's general knowledge
+Add documents
+1. Open Document Library.
+2. Select Add Files.
+3. Choose one or more .txt, .md, .pdf, or .docx files.
+4. The application copies selected files into the active document
+   folder and refreshes the index.
+You can also select Choose Existing Folder... to use a folder that
+already contains your documents.
 
-              4 Amazon Seller     Consumer          ₹10 lakh penalty   CCPA official
-                Services          Protection Act,   relating to        orders
-                                  2019 --- unfair   unregistered       
-                                  trade practices   chemical products  
+Use Refresh Index after changing files outside the application.
 
-              5 Motion Education  CCPA Guidelines   ₹10 lakh fine      Ministry of
-                Pvt. Ltd.         for Misleading    relating to        Consumer
-                                  Advertisements,   unsubstantiated    Affairs matrix
-                                  2022              selection claims   
+PDF note: The current parser extracts selectable text from PDFs.
+Scanned/image-only PDFs may need OCR before their contents can be
+searched.
+Customize the assistant
+Open Personality & Style to edit:
+- The assistant's personality prompt.
+- Its response style and formatting instructions.
+Save your changes using Save Personality or Save Settings.
+Generation settings
+Open Generation Settings to adjust:
+- Maximum new tokens.
+- Temperature.
+Higher token limits can produce longer answers and use more memory.
+Higher temperature can make responses more varied.
+Model selection
+Choose a model from the model selector and click Load / Switch
+Model.
 
-              6 Narayana          Section 21,       ₹8 lakh penalty    PIB
-                Educational       Consumer          relating to        press-release
-                Institute         Protection Act,   mock-interview     registers
-                                  2019              student            
-                                                    representations    
+Available choices in the current code:
+- Qwen/Qwen2.5-0.5B-Instruct
+- Qwen/Qwen2.5-1.5B-Instruct
+- Qwen/Qwen2.5-3B-Instruct
+- Qwen/Qwen2.5-7B-Instruct
+The first use of a model may download several gigabytes. Larger models
+need more system memory and may not fit on every GPU.
+How document question-answering works
+1. The application reads supported files from the selected document
+   folder.
+2. Each document is divided into overlapping text chunks.
+3. A BM25 search index is built from those chunks.
+4. When a question is asked in auto or docs mode, the search system
+   ranks chunks by relevance.
+5. Up to four top-ranked passages are supplied as context to the
+   language model.
+6. In strict docs mode, the assistant is instructed to answer only
+   from those passages and identify the source passages.
+Important distinction: This is retrieval-augmented question
+answering (RAG-style), not model fine-tuning. Adding a document does not
+retrain Qwen or permanently teach new facts to its weights. The
+application reads and indexes the documents so it can retrieve relevant
+information when needed.
+Data and privacy
+- The model runs locally through PyTorch and Transformers.
+- Documents are read from the selected local folder.
+- Imported documents are copied into the active document folder.
+- Application settings are stored in chhatra_sansad_settings.json.
+- Hugging Face downloads model files on first use; after caching, the
+  model can run offline.
+- Do not add confidential documents to a shared or public repository.
+The current application rebuilds its in-memory document search index
+when it starts. It does not currently save a separate persistent BM25
+index cache.
+Known limitations
+- BM25 is keyword-based retrieval. It may miss relevant passages when
+  a question uses very different wording from the document.
+- Scanned PDFs require OCR before text can be extracted.
+- The assistant can still produce incorrect or incomplete answers.
+  Verify important claims against original documents.
+- In strict document mode, answers are limited to the passages
+  retrieved for the current question.
+- The chat interface displays the conversation, but the current
+  generation code sends the current question and retrieved context
+  rather than the full earlier chat history to the model.
+- Model performance and speed depend on the selected model and
+  available CPU, RAM, and GPU resources.
+Troubleshooting
+The model downloads but fails to load - Confirm that all
+dependencies installed successfully. - Check available disk space and
+RAM. - Try the default 1.5B model before attempting a larger model.
 
-              7 Drishti IAS (VDK  Section 2(28),    ₹5 lakh penalty    CCPA annual
-                Eduventures)      Consumer          relating to topper compliance
-                                  Protection Act,   advertisements     report
-                                  2019                                 
+CUDA is unavailable - Confirm that the installed PyTorch build
+supports CUDA. - Install the appropriate PyTorch build from
+https://pytorch.org/get-started/locally/. - Re-run the CUDA availability
+check shown above.
 
-              8 PhysicsWallah     Dark Patterns     ₹5 lakh fine       National
-                Limited           Prevention        relating to        Consumer
-                                  Guidelines, 2023  checkout design    Helpline (NCH)
-                                                    and pre-selected   portal
-                                                    items              
+Documents are not appearing in answers - Confirm the file is in the
+selected document folder. - Confirm its extension is supported. - Click
+Refresh Index. - Check whether the PDF contains selectable text. -
+Try a question that uses key terms found in the document.
 
-              9 Vajiram & Ravi    CCPA Guidelines   ₹10 lakh penalty   Ministry of
-                                  for Misleading    relating to        Consumer
-                                  Advertisements,   selection data and Affairs order
-                                  2022              rank               logs
-                                                    representations    
-
-             10 Vision IAS        Section 21,       Regulatory         CCPA coaching
-                                  Consumer          directives and     investigation
-                                  Protection Act,   disclosure         briefs
-                                  2019              requirements       
-
-             11 Rapido (Roppen    CCPA Guidelines   ₹10 lakh penalty   CCPA central
-                Trans.)           for Misleading    relating to        registry
-                                  Advertisements,   cashback           
-                                  2022              promotions         
-
-             12 FirstCry (Digital Dark Patterns     ₹2 lakh fine       CCPA consumer
-                Age Retail)       Prevention        relating to        grievance logs
-                                  Guidelines, 2023  checkout pricing   
-
-             13 Storia Foods      Section 24, FSSAI ₹1 lakh fine and   FSSAI
-                                  Act, 2006;        product withdrawal enforcement
-                                  Consumer          relating to        register
-                                  Protection Act,   packaging          
-                                  2019                                 
-
-             14 Mrs. Bectors Food Section 24, FSSAI ₹1 lakh fine       FSSAI central
-                (English Oven)    Act, 2006         relating to "100%  surveillance
-                                                    Atta" composition  index
-                                                    claims             
-
-             15 Dabur India       Consumer          ASCI directives    ASCI decisions
-                (Chyawanprash     Protection Act,   and court          matrix
-                advertisements)   2019              modifications      
-                                                    concerning         
-                                                    comparative health 
-                                                    claims             
-
-             16 Sensodyne India   Section 21,       Advertising        CCPA
-                                  Consumer          restrictions       enforcement
-                                  Protection Act,   relating to        directorate
-                                  2019              international      logs
-                                                    claims             
-
-             17 McAfee Software   Dark Patterns     ₹1 lakh fine       Ministry of
-                India             Prevention        relating to        Consumer
-                                  Guidelines, 2023  digital interfaces Affairs release
-                                                    and auto-renewal   
-
-             18 JioMart (Reliance Consumer          ₹5 lakh penalty    CCPA case
-                Retail)           Protection Act,   relating to        assessment
-                                  2019              hazardous chemical directory
-                                                    listings           
-
-             19 CLC Sikar         Section 21,       ₹5 lakh penalty    CCPA
-                                  Consumer          relating to        enforcement
-                                  Protection Act,   student-result     notification
-                                  2019              advertisements     logs
-
-             20 Kraftshala        CCPA Guidelines   Regulatory         CCPA state
-                                  for Misleading    warnings and       enforcement
-                                  Advertisements,   ad-modification    logs
-                                  2022              directions         
-
-Research objectives
-1. Understand how misleading advertisements and unfair trade practices
-   affect consumers.
-2. Identify laws and regulatory guidelines relevant to advertising and
-   digital commerce.
-3. Examine the role of the CCPA and other regulatory bodies.
-4. Use verified cases to support arguments during the Youth Parliament
-   session.
-5. Encourage transparent advertising, accurate disclosures, and
-   responsible digital design.
-Verification checklist
-Before using an entry in a speech, report, or formal debate:
-- Find the original government order, court judgment, regulator
-  notice, or official press release.
-- Confirm the exact legal provision and the authority that issued the
-  action.
-- Confirm the entity's correct legal name.
-- Check the penalty amount, date, and nature of the action.
-- Distinguish between a complaint, allegation, notice, warning,
-  direction, settlement, and final penalty.
-- Record a direct source link and the date accessed.
-- Remove or clearly label entries that cannot be verified from
-  reliable sources.
-A source name alone is not a complete citation. Add the exact document
-title, publication date, order or case number (where available), and URL
-after verification.
-Disclaimer
-This project is compiled for academic and Youth Parliament simulation
-purposes. The entries reflect claims in the supplied reference material
-and are not legal advice or independently verified findings. Penalties
-and actions must be checked against primary sources before publication
-or public use. Inclusion of an organization does not, by itself,
-establish wrongdoing.
-Suggested project structure
-corporate-penalties-india/
-├── README.md
-├── sources/
-│   └── verified-source-links.md
-└── notes/
-    └── research-notes.md
-Contributions and corrections
-Corrections are welcome when supported by reliable primary sources.
-Include the entry being corrected, the official supporting document, and
-the exact wording or figure that should be updated.
+The application is slow - Try the 0.5B or 1.5B model. - Use a
+CUDA-enabled PyTorch installation if you have a compatible NVIDIA GPU. -
+Reduce the maximum new-token setting.
+Future improvements
+Possible future development work:
+- Persistent on-disk document index to avoid rebuilding it at every
+  launch.
+- Semantic/vector search alongside BM25.
+- Better OCR support for scanned PDFs.
+- Conversation memory that deliberately includes relevant earlier
+  turns.
+- Export answers and citations to PDF or DOCX.
+- Improved packaging and installer for Windows.
+- Automated tests for document parsing, retrieval, and answer
+  generation.
